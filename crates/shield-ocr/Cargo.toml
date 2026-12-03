@@ -1,0 +1,9 @@
+[package]
+name = "shield-ocr"
+description = "OCR (PP-OCR via ONNX Runtime) et suivi des zones de texte."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shield-core = { path = "../shield-core" }

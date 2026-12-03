@@ -1,0 +1,53 @@
+# Politique par défaut (étude §6). Valeurs de départ, à calibrer sur le jeu de validation.
+version = 1
+
+[bands]
+normal = [0, 20]
+ambiguous = [21, 40]
+potentially_sensitive = [41, 60]
+likely_inappropriate = [61, 80]
+strongly_explicit = [81, 100]
+
+[weights]          # indices faibles, combinés en noisy-OR
+text = 0.6
+ocr = 0.5
+suggestive = 0.5
+history = 0.3
+
+[context.app]      # multiplicateurs par type d'application
+social_feed = 1.2
+browser = 1.0
+known_family_messaging = 0.8
+office = 0.5
+
+[context.domain]
+allowlisted_education_medical = 0.6
+unknown = 1.0
+dating = 1.3
+
+[context.content]
+art_or_medical_clip = 0.7   # si CLIP z-shot > 0.6
+
+[hysteresis]
+mask_above = 60
+unmask_below = 35
+unmask_after_ms = 2000
+block_confirm_frames = 2
+
+[actions.age_6_10]
+ambiguous = "light_blur"
+potentially_sensitive = "mask"
+likely_inappropriate = "block"
+strongly_explicit = "block_and_alert"
+
+[actions.age_11_14]
+ambiguous = "none"
+potentially_sensitive = "light_blur"
+likely_inappropriate = "mask"
+strongly_explicit = "block_and_alert"
+
+[actions.age_15_17]
+ambiguous = "none"
+potentially_sensitive = "none"
+likely_inappropriate = "light_blur"
+strongly_explicit = "mask"

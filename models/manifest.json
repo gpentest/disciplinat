@@ -1,0 +1,21 @@
+{
+  "comment": "Inventaire des modèles. sha256 et signature seront remplis à l'export (phase 1).",
+  "models": [
+    {
+      "id": "marqo384",
+      "role": "porte rapide (classifieur NSFW 2 classes)",
+      "source": "https://huggingface.co/Marqo/nsfw-image-detection-384",
+      "license": "Apache-2.0 (à confirmer sur la carte du modèle)",
+      "file": "marqo384.onnx",
+      "sha256": null
+    },
+    {
+      "id": "nudenet320n",
+      "role": "détection de parties du corps exposées",
+      "source": "https://github.com/notAI-tech/NudeNet",
+      "license": "À VÉRIFIER avant tout usage commercial (base YOLOv8)",
+      "file": "fourni par le paquet Python nudenet",
+      "sha256": null
+    }
+  ]
+}

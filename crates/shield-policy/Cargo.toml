@@ -1,0 +1,9 @@
+[package]
+name = "shield-policy"
+description = "Politique signée, fusion des scores et moteur de décision."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shield-core = { path = "../shield-core" }

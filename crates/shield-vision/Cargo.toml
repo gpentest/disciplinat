@@ -1,0 +1,9 @@
+[package]
+name = "shield-vision"
+description = "Prétraitement d'image, hash perceptuel, détection de changement, porte rapide, détecteur de nudité."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shield-core = { path = "../shield-core" }

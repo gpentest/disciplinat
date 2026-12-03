@@ -1,0 +1,26 @@
+# Rust
+/target/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Modèles lourds : téléchargés ou exportés, jamais versionnés
+models/*.onnx
+models/*.tflite
+models/*.mlpackage/
+models/*.json
+!models/manifest.json
+
+# Données d'évaluation : JAMAIS dans Git (images sensibles)
+research/dataset/
+research/results/
+data/
+
+# Divers
+.DS_Store
+*.log
+.env

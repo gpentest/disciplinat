@@ -1,0 +1,9 @@
+[package]
+name = "shield-text"
+description = "Normalisation, lexiques pondérés (Aho-Corasick) et classifieur de texte."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shield-core = { path = "../shield-core" }

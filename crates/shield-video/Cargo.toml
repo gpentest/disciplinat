@@ -1,0 +1,9 @@
+[package]
+name = "shield-video"
+description = "Zones dynamiques, changements de scène, score temporel et hystérésis."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shield-core = { path = "../shield-core" }

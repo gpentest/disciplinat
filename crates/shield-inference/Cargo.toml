@@ -1,0 +1,9 @@
+[package]
+name = "shield-inference"
+description = "Abstraction des moteurs d'inférence (ONNX Runtime, Core ML) et chargement de modèles signés."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shield-core = { path = "../shield-core" }

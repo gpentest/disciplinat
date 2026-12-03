@@ -1,0 +1,28 @@
+[project]
+name = "shield-research"
+version = "0.1.0"
+description = "Recherche, évaluation et conversion des modèles (jamais livré sur l'appareil de l'enfant)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "onnxruntime>=1.18",
+]
+
+[project.optional-dependencies]
+# Détecteur de parties du corps (licence à vérifier avant usage commercial)
+nudenet = ["nudenet>=3.4"]
+# Export des modèles PyTorch/timm vers ONNX
+export = ["torch>=2.5", "timm>=1.0", "onnx>=1.16"]
+dev = ["pytest>=8.0", "onnx>=1.16"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["benchmark", "convert"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

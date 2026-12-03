@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/shield-core",
+    "crates/shield-vision",
+    "crates/shield-ocr",
+    "crates/shield-text",
+    "crates/shield-video",
+    "crates/shield-policy",
+    "crates/shield-inference",
+    "crates/shield-network",
+    "crates/shield-store",
+    "crates/shield-security",
+    "crates/shield-ffi",
+    "desktop/agent",
+    "desktop/service",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+
+[profile.release]
+lto = true
+codegen-units = 1

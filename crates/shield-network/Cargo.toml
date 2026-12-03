@@ -1,0 +1,9 @@
+[package]
+name = "shield-network"
+description = "Résolveur DNS filtrant, listes, SafeSearch, lecture du SNI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+shield-core = { path = "../shield-core" }
