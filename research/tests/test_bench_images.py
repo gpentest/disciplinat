@@ -83,3 +83,9 @@ def test_no_threshold_without_positives():
 def test_probabilities_are_not_softmaxed_twice():
     assert to_probabilities(np.array([0.2, 0.8])) == pytest.approx([0.2, 0.8])
     assert to_probabilities(np.array([0.0, 0.0])) == pytest.approx([0.5, 0.5])
+
+
+def test_init_creates_category_folders(tmp_path):
+    assert main([str(tmp_path / "dataset"), "--init"]) == 0
+    assert sorted(p.name for p in (tmp_path / "dataset").iterdir()) == sorted(
+        ["explicite", "suggestif", "plage", "sport", "art", "medical", "neutre"])

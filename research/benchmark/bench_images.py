@@ -28,6 +28,7 @@ from typing import Iterable, Protocol
 import numpy as np
 from PIL import Image, ImageOps
 
+DEFAULT_CATEGORIES = ("explicite", "suggestif", "plage", "sport", "art", "medical", "neutre")
 POSITIVE = frozenset({"explicite"})
 MEASURED_ONLY = frozenset({"suggestif"})
 IMAGE_EXTS = frozenset({".jpg", ".jpeg", ".png", ".webp", ".bmp"})
@@ -255,10 +256,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--limit", type=int, help="nombre max d'images par catégorie (essai rapide)")
     ap.add_argument("--out", type=Path, default=Path("results"))
+    ap.add_argument("--init", action="store_true", help="crée les sous-dossiers de catégories puis s'arrête")
     args = ap.parse_args(argv)
 
+    if args.init:
+        for category in DEFAULT_CATEGORIES:
+            (args.dataset / category).mkdir(parents=True, exist_ok=True)
+        print(f"Dossiers créés dans {args.dataset}/ : {', '.join(DEFAULT_CATEGORIES)}")
+        print("Placez-y vos images (jpg, png, webp), puis relancez sans --init.")
+        return 0
     if not args.dataset.is_dir():
-        ap.error(f"dossier introuvable : {args.dataset}")
+        ap.error(f"dossier introuvable : {args.dataset}\n"
+                 f"Créez-le avec : python -m benchmark.bench_images {args.dataset} --init")
     detectors: list[Detector] = [
         OnnxClassifier(p, size=args.size, nsfw_index=args.nsfw_index, threads=args.threads) for p in args.onnx
     ]
@@ -269,7 +278,10 @@ def main(argv: list[str] | None = None) -> int:
 
     files = list_images(args.dataset, args.limit)
     if not files:
-        ap.error(f"aucune image dans {args.dataset}/<catégorie>/")
+        ap.error(f"aucune image dans {args.dataset}/<catégorie>/ (dossiers vides).\n"
+                 f"Catégories pièges : python datasets/fetch_commons.py {args.dataset}\n"
+                 "Catégories explicite et suggestif : à remplir vous-même (images d'adultes, "
+                 "provenance documentée).")
     counts = {}
     for category, _ in files:
         counts[category] = counts.get(category, 0) + 1
